@@ -28,6 +28,77 @@ type MorgueImportStatus =
   | { kind: "success"; message: string; warnings: string[] }
   | { kind: "error"; message: string; detail?: string };
 
+const koreanSkillNameById: Record<WeaponSkillId, string> = {
+  short_blades: "단검술",
+  long_blades: "장검술",
+  axes: "도끼술",
+  maces_flails: "둔기술",
+  polearms: "장병기술",
+  staves: "봉술",
+  ranged_weapons: "원거리 무기술"
+};
+
+const koreanBodySizeById: Record<BodySize, string> = {
+  little: "초소형",
+  small: "소형",
+  medium: "중형",
+  large: "대형",
+  giant: "거대형"
+};
+
+const koreanSpeciesNameById: Record<SpeciesPresetId, string> = {
+  human: "인간 / 중형",
+  spriggan: "스프리건",
+  kobold: "코볼드",
+  formicid: "포미시드",
+  coglin: "코글린",
+  naga: "나가",
+  oni: "오니",
+  troll: "트롤",
+  felid: "펠리드",
+  custom: "사용자 설정"
+};
+
+const koreanWeaponNameById: Record<string, string> = {
+  dagger: "단검",
+  quick_blade: "퀵 블레이드",
+  rapier: "레이피어",
+  athame: "아타메",
+  long_sword: "장검",
+  scimitar: "시미터",
+  demon_blade: "데몬 블레이드",
+  double_sword: "쌍검",
+  great_sword: "대검",
+  triple_sword: "삼중검",
+  war_axe: "전투 도끼",
+  broad_axe: "넓은 도끼",
+  battleaxe: "배틀액스",
+  executioners_axe: "집행자의 도끼",
+  flail: "플레일",
+  morningstar: "모닝스타",
+  demon_whip: "데몬 채찍",
+  dire_flail: "다이어 플레일",
+  eveningstar: "이브닝스타",
+  great_mace: "대형 철퇴",
+  giant_club: "거대 몽둥이",
+  giant_spiked_club: "거대 가시 몽둥이",
+  spear: "창",
+  trident: "삼지창",
+  halberd: "할버드",
+  partisan: "파르티잔",
+  demon_trident: "데몬 삼지창",
+  glaive: "글레이브",
+  bardiche: "바르디슈",
+  quarterstaff: "육척봉",
+  lajatang: "라자탕",
+  sling: "슬링",
+  hand_cannon: "핸드 캐논",
+  orcbow: "오크 활",
+  arbalest: "아발레스트",
+  longbow: "장궁",
+  triple_crossbow: "삼중 석궁"
+};
+
 export default function App() {
   const [skills, setSkills] = useState(() => ({
     ...defaultSkillLevels(),
@@ -73,17 +144,19 @@ export default function App() {
   );
 
   const focusSkillName =
-    weaponSkills.find((skill) => skill.id === focusSkill)?.name ?? "Weapon skill";
+    koreanSkillNameById[focusSkill] ?? "무기술";
   const visibleWeapons = odds.weapons.filter((weapon) => weapon.oneGiftProbability > 0);
   const targetNames = weapons
     .filter((weapon) => targetWeaponIds.has(weapon.id))
-    .map((weapon) => weapon.name)
+    .map((weapon) => displayWeaponName(weapon.id))
     .join(", ");
   const seenWeaponCount = seenWeapons.size;
   const targetWeaponCount = targetWeaponIds.size;
   const currentFocusLevel = skills[focusSkill];
   const speciesSummary =
-    speciesId === "custom" ? `Custom / ${customBodySize}` : selectedSpecies.name;
+    speciesId === "custom"
+      ? `${koreanSpeciesNameById.custom} / ${koreanBodySizeById[customBodySize]}`
+      : koreanSpeciesNameById[selectedSpecies.id];
 
   function updateSkill(skill: WeaponSkillId, value: number) {
     setSkills((current) => ({
@@ -135,39 +208,35 @@ export default function App() {
   return (
     <main className="okawaru-shell">
       <header className="okawaru-header">
-        <div className="header-copy">
-          <p className="eyebrow">Dungeon Crawl Stone Soup</p>
-          <h1>Okawaru Weapon Gift Odds</h1>
-          <p className="header-description">
-            입력값을 바꾸면 목표 무기가 선물 후보에 뜰 확률을 바로 다시 계산합니다.
-          </p>
+        <div className="brand-lockup">
+          <p className="eyebrow">DCSS</p>
+          <h1>오카와루 무기 선물 확률</h1>
         </div>
         <div className="header-stats" aria-label="현재 입력 요약">
           <span>
-            종족 <strong>{speciesSummary}</strong>
+            <strong>{speciesSummary}</strong>
           </span>
           <span>
-            x축 <strong>{focusSkillName} {currentFocusLevel}</strong>
+            <strong>{focusSkillName} {currentFocusLevel}</strong>
           </span>
         </div>
       </header>
 
-      <section className="odds-layout" aria-label="Okawaru weapon gift odds calculator">
+      <section className="odds-layout" aria-label="오카와루 무기 선물 확률 계산기">
         <div className="control-panel">
           <section className="tool-section morgue-import-section">
             <div className="section-title">
               <ClipboardPaste size={18} />
-              <h2>Morgue 자동입력</h2>
+              <h2>모그</h2>
             </div>
-            <label className="field-label">
-              morgue 텍스트
-              <textarea
-                value={morgueText}
-                onChange={(event) => setMorgueText(event.target.value)}
-                placeholder="morgue 파일 텍스트"
-                rows={7}
-              />
-            </label>
+            <textarea
+              className="morgue-input"
+              value={morgueText}
+              onChange={(event) => setMorgueText(event.target.value)}
+              placeholder="모그 텍스트"
+              aria-label="모그 텍스트"
+              rows={5}
+            />
             <div className="morgue-actions">
               <button type="button" onClick={() => applyMorgueText(morgueText)}>
                 <ClipboardPaste size={16} />
@@ -218,36 +287,51 @@ export default function App() {
               <Calculator size={18} />
               <h2>캐릭터</h2>
             </div>
-
-            <label className="field-label">
-              종족
-              <select
-                value={speciesId}
-                onChange={(event) => setSpeciesId(event.target.value as SpeciesPresetId)}
-              >
-                {speciesPresets.map((species) => (
-                  <option key={species.id} value={species.id}>
-                    {species.name}
-                  </option>
-                ))}
-              </select>
-            </label>
-
-            {speciesId === "custom" && (
+            <div className="compact-form-grid">
               <label className="field-label">
-                몸집
+                종족
                 <select
-                  value={customBodySize}
-                  onChange={(event) => setCustomBodySize(event.target.value as BodySize)}
+                  value={speciesId}
+                  onChange={(event) => setSpeciesId(event.target.value as SpeciesPresetId)}
                 >
-                  <option value="little">Little</option>
-                  <option value="small">Small</option>
-                  <option value="medium">Medium</option>
-                  <option value="large">Large</option>
-                  <option value="giant">Giant</option>
+                  {speciesPresets.map((species) => (
+                    <option key={species.id} value={species.id}>
+                      {koreanSpeciesNameById[species.id]}
+                    </option>
+                  ))}
                 </select>
               </label>
-            )}
+
+              {speciesId === "custom" && (
+                <label className="field-label">
+                  몸집
+                  <select
+                    value={customBodySize}
+                    onChange={(event) => setCustomBodySize(event.target.value as BodySize)}
+                  >
+                    <option value="little">초소형</option>
+                    <option value="small">소형</option>
+                    <option value="medium">중형</option>
+                    <option value="large">대형</option>
+                    <option value="giant">거대형</option>
+                  </select>
+                </label>
+              )}
+
+              <label className="field-label">
+                x축
+                <select
+                  value={focusSkill}
+                  onChange={(event) => setFocusSkill(event.target.value as WeaponSkillId)}
+                >
+                  {weaponSkills.map((skill) => (
+                    <option key={skill.id} value={skill.id}>
+                      {koreanSkillNameById[skill.id]}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            </div>
 
             <label className="toggle-line">
               <input
@@ -255,21 +339,7 @@ export default function App() {
                 checked={missingHand}
                 onChange={(event) => setMissingHand(event.target.checked)}
               />
-              Missing hand
-            </label>
-
-            <label className="field-label">
-              그래프 x축 무기술
-              <select
-                value={focusSkill}
-                onChange={(event) => setFocusSkill(event.target.value as WeaponSkillId)}
-              >
-                {weaponSkills.map((skill) => (
-                  <option key={skill.id} value={skill.id}>
-                    {skill.name}
-                  </option>
-                ))}
-              </select>
+              손 없음
             </label>
           </section>
 
@@ -282,13 +352,13 @@ export default function App() {
               {weaponSkills.map((skill) => (
                 <SkillInput
                   key={skill.id}
-                  label={skill.name}
+                  label={koreanSkillNameById[skill.id]}
                   value={skills[skill.id]}
                   onChange={(value) => updateSkill(skill.id, value)}
                 />
               ))}
               <SkillInput
-                label="Shields"
+                label="방패술"
                 value={shieldsSkill}
                 onChange={(value) => setShieldsSkill(clampInput(value, 0, 27))}
               />
@@ -298,28 +368,34 @@ export default function App() {
           <section className="tool-section">
             <div className="section-title">
               <CheckCircle2 size={18} />
-              <h2>본 무기와 목표</h2>
+              <h2>무기</h2>
+              <span className="section-count">
+                본 {seenWeaponCount} · 목표 {targetWeaponCount}
+              </span>
             </div>
             <div className="weapon-toggle-list">
               {weaponSkills.map((skill) => {
                 const skillWeapons = weapons.filter((weapon) => weapon.skill === skill.id);
+                const shouldOpen =
+                  skill.id === focusSkill
+                  || skillWeapons.some((weapon) => targetWeaponIds.has(weapon.id));
                 return (
-                  <div key={skill.id} className="weapon-toggle-group">
-                    <div className="weapon-group-title">
-                      <h3>{skill.name}</h3>
-                      <span>{skillWeapons.length} weapons</span>
-                    </div>
+                  <details key={skill.id} className="weapon-toggle-group" open={shouldOpen}>
+                    <summary className="weapon-group-title">
+                      <span>{koreanSkillNameById[skill.id]}</span>
+                      <small>{skillWeapons.length}</small>
+                    </summary>
                     <div className="weapon-toggle-grid">
                       {skillWeapons.map((weapon) => (
                         <div key={weapon.id} className="weapon-toggle-row">
-                          <span>{weapon.name}</span>
+                          <span>{displayWeaponName(weapon.id)}</span>
                           <label>
                             <input
                               type="checkbox"
                               checked={seenWeapons.has(weapon.id)}
                               onChange={() => toggleSeenWeapon(weapon.id)}
                             />
-                            Seen
+                            본
                           </label>
                           <label>
                             <input
@@ -327,12 +403,12 @@ export default function App() {
                               checked={targetWeaponIds.has(weapon.id)}
                               onChange={() => toggleTargetWeapon(weapon.id)}
                             />
-                            Target
+                            목표
                           </label>
                         </div>
                       ))}
                     </div>
-                  </div>
+                  </details>
                 );
               })}
             </div>
@@ -342,15 +418,15 @@ export default function App() {
         <div className="results-panel">
           <section className="summary-band">
             <div className="summary-primary">
-              <p className="eyebrow">4개 선택지 중 목표 등장</p>
+              <p className="eyebrow">목표 등장</p>
               <strong>{formatPercent(odds.targetAtLeastOneProbability)}</strong>
-              <span>후보 1개 기준 {formatPercent(odds.targetOneGiftProbability)}</span>
+              <span>후보 1개 {formatPercent(odds.targetOneGiftProbability)}</span>
             </div>
             <div className="summary-details">
               <div className="target-summary">
                 <Target size={18} />
                 <div>
-                  <p className="eyebrow">목표 무기</p>
+                  <p className="eyebrow">목표</p>
                   <span className="target-list">{targetNames || "선택 없음"}</span>
                 </div>
               </div>
@@ -374,7 +450,7 @@ export default function App() {
           <section className="chart-section">
             <div className="section-title">
               <BarChart3 size={18} />
-              <h2>x축: {focusSkillName}</h2>
+              <h2>그래프 · {focusSkillName}</h2>
             </div>
             <OddsChart points={odds.skillCurve} currentSkill={skills[focusSkill]} />
           </section>
@@ -382,14 +458,14 @@ export default function App() {
           <section className="tool-section result-table-section">
             <div className="section-title">
               <CheckCircle2 size={18} />
-              <h2>무기별 확률</h2>
+              <h2>확률표</h2>
             </div>
             <div className="odds-table">
               <div className="odds-row odds-head">
                 <span>무기</span>
                 <span>스킬</span>
-                <span>후보 1개</span>
-                <span>4개 중 1+</span>
+                <span>1개</span>
+                <span>4개</span>
               </div>
               {visibleWeapons.map((weapon) => (
                 <div
@@ -398,18 +474,15 @@ export default function App() {
                 >
                   <span>
                     {weapon.name}
-                    {!weapon.isSeen && <em>unseen x5</em>}
+                    {!weapon.isSeen && <em>x5</em>}
                   </span>
-                  <span>{weaponSkills.find((skill) => skill.id === weapon.skill)?.name}</span>
+                  <span>{koreanSkillNameById[weapon.skill]}</span>
                   <span>{formatPercent(weapon.oneGiftProbability)}</span>
                   <span>{formatPercent(weapon.atLeastOneProbability)}</span>
                 </div>
               ))}
             </div>
-            <p className="formula-note">
-              후보 4개 확률은 각 후보를 독립 시행으로 본 근사값입니다. 실제 게임은 같은
-              base/subtype/ego 비아티팩트 중복을 다시 굴려 타입 다양성이 조금 더 커질 수 있습니다.
-            </p>
+            <p className="formula-note">4개 후보 확률은 독립 시행 근사입니다.</p>
           </section>
         </div>
       </section>
@@ -537,6 +610,10 @@ function toggleSetValue(current: Set<string>, value: string) {
 function clampInput(value: number, min: number, max: number) {
   if (!Number.isFinite(value)) return min;
   return Math.min(max, Math.max(min, Math.round(value)));
+}
+
+function displayWeaponName(id: string) {
+  return koreanWeaponNameById[id] ?? id;
 }
 
 function formatPercent(value: number) {

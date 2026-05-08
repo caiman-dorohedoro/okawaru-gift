@@ -46,6 +46,37 @@ const parserSkillKeyByWeaponSkill: Record<WeaponSkillId, keyof SkillLevelsSnapsh
   ranged_weapons: "rangedWeapons"
 };
 
+const koreanSkillNameById: Record<WeaponSkillId, string> = {
+  short_blades: "단검술",
+  long_blades: "장검술",
+  axes: "도끼술",
+  maces_flails: "둔기술",
+  polearms: "장병기술",
+  staves: "봉술",
+  ranged_weapons: "원거리 무기술"
+};
+
+const koreanBodySizeById: Record<BodySize, string> = {
+  little: "초소형",
+  small: "소형",
+  medium: "중형",
+  large: "대형",
+  giant: "거대형"
+};
+
+const koreanSpeciesNameById: Record<SpeciesPresetId, string> = {
+  human: "인간",
+  spriggan: "스프리건",
+  kobold: "코볼드",
+  formicid: "포미시드",
+  coglin: "코글린",
+  naga: "나가",
+  oni: "오니",
+  troll: "트롤",
+  felid: "펠리드",
+  custom: "사용자 설정"
+};
+
 const speciesPresetByName: Partial<Record<string, SpeciesPresetId>> = {
   human: "human",
   spriggan: "spriggan",
@@ -112,7 +143,7 @@ export function parseMorgueGiftInput(text: string): ParseMorgueGiftInputResult {
   if (!text.trim()) {
     return {
       ok: false,
-      message: "morgue 텍스트가 비어 있습니다."
+      message: "모그 텍스트가 비어 있습니다."
     };
   }
 
@@ -120,7 +151,7 @@ export function parseMorgueGiftInput(text: string): ParseMorgueGiftInputResult {
   if (!result.ok) {
     return {
       ok: false,
-      message: "morgue 텍스트를 해석하지 못했습니다.",
+      message: "모그 텍스트를 해석하지 못했습니다.",
       detail: result.failure.detail ?? result.failure.reason
     };
   }
@@ -142,7 +173,7 @@ export function morgueRecordToGiftInput(
 
   if (speciesId === "custom") {
     warnings.push(
-      `${record.species} is not in the species preset list; using Custom / ${customBodySize}.`
+      `${record.species}는 종족 프리셋에 없어 사용자 설정 / ${koreanBodySizeById[customBodySize]}으로 적용했습니다.`
     );
   }
 
@@ -155,14 +186,16 @@ export function morgueRecordToGiftInput(
   const seenWeaponIds = detectSeenWeaponIds(sourceText);
   const missingHand = hasMissingHand(record.mutations, sourceText);
   const focusSkillName =
-    weaponSkills.find((skill) => skill.id === focusSkill)?.name ?? "Weapon skill";
+    koreanSkillNameById[focusSkill] ?? "무기술";
+  const speciesSummary =
+    speciesId === "custom" ? record.species : koreanSpeciesNameById[speciesId];
 
   warnings.push(
-    "Morgues do not include Crawl's full seen_weapon list; only weapon names present in this text were auto-checked as Seen."
+    "모그에는 Crawl의 전체 seen_weapon 목록이 없습니다. 이 텍스트에 나온 무기 이름만 본 무기로 자동 체크했습니다."
   );
 
   if (seenWeaponIds.length === 0) {
-    warnings.push("No supported weapon names were found in the morgue text.");
+    warnings.push("모그 텍스트에서 지원하는 무기 이름을 찾지 못했습니다.");
   }
 
   return {
@@ -174,7 +207,7 @@ export function morgueRecordToGiftInput(
     missingHand,
     seenWeaponIds,
     warnings,
-    summary: `${record.species}, ${focusSkillName} ${skills[focusSkill]}, Shields ${shieldsSkill}`
+    summary: `${speciesSummary}, ${focusSkillName} ${skills[focusSkill]}, 방패술 ${shieldsSkill}`
   };
 }
 

@@ -63,7 +63,7 @@ describe("morgue auto fill", () => {
     expect(input.focusSkill).toBe("axes");
     expect(input.seenWeaponIds).toEqual(["broad_axe"]);
     expect(input.warnings).toContain(
-      "Morgues do not include Crawl's full seen_weapon list; only weapon names present in this text were auto-checked as Seen."
+      "모그에는 Crawl의 전체 seen_weapon 목록이 없습니다. 이 텍스트에 나온 무기 이름만 본 무기로 자동 체크했습니다."
     );
   });
 
@@ -83,9 +83,9 @@ describe("morgue auto fill", () => {
     expect(input.speciesId).toBe("custom");
     expect(input.customBodySize).toBe("medium");
     expect(input.warnings).toEqual([
-      "Minotaur is not in the species preset list; using Custom / medium.",
-      "Morgues do not include Crawl's full seen_weapon list; only weapon names present in this text were auto-checked as Seen.",
-      "No supported weapon names were found in the morgue text."
+      "Minotaur는 종족 프리셋에 없어 사용자 설정 / 중형으로 적용했습니다.",
+      "모그에는 Crawl의 전체 seen_weapon 목록이 없습니다. 이 텍스트에 나온 무기 이름만 본 무기로 자동 체크했습니다.",
+      "모그 텍스트에서 지원하는 무기 이름을 찾지 못했습니다."
     ]);
   });
 
@@ -98,7 +98,7 @@ describe("morgue auto fill", () => {
   it("returns a friendly error for blank input", () => {
     expect(parseMorgueGiftInput("   ")).toEqual({
       ok: false,
-      message: "morgue 텍스트가 비어 있습니다."
+      message: "모그 텍스트가 비어 있습니다."
     });
   });
 });

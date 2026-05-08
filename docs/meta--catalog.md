@@ -44,6 +44,7 @@ Last updated: 2026-05-08
 | `AGENTS.md` | Working instructions and documentation entry point | `/` |
 | `meta--catalog.md` | Canonical document catalog, naming convention, and future documentation slots | `/docs` |
 | `notes--morgue-autofill.md` | Morgue parser autofill behavior, implementation notes, and Crawl `seen_weapon` limitation | `/docs` |
+| `notes--ui-localization.md` | Compact calculator UI, Korean-first display copy, and future i18n boundary notes | `/docs` |
 
 ## Future Document Slots
 
@@ -63,9 +64,10 @@ These are not active inventory entries yet. Create a file only when the topic ne
 1. `AGENTS.md`
 2. `docs/meta--catalog.md`
 3. `docs/notes--morgue-autofill.md`
-4. `src/lib/okawaruGift.ts`
-5. `src/lib/okawaruGift.test.ts`
-6. `src/App.tsx`
+4. `docs/notes--ui-localization.md`
+5. `src/lib/okawaruGift.ts`
+6. `src/lib/okawaruGift.test.ts`
+7. `src/App.tsx`
 
 When future docs are created, place durable domain and workflow docs before source files in this reading order.
 
@@ -73,6 +75,7 @@ When future docs are created, place durable domain and workflow docs before sour
 
 - No domain, workflow, strategy, or origin docs exist yet.
 - `docs/notes--morgue-autofill.md` is the current durable reference for parser-based input import and the limits of deriving `Seen` from a morgue.
+- `docs/notes--ui-localization.md` is the current durable reference for the compact UI pass and Korean display copy before i18n exists.
 - Do not list planned files in the canonical inventory until the files actually exist.
 - `src/lib/okawaruGift.test.ts` is the current executable documentation for the gift-calculation contract.
 - If a change depends on an external DCSS source or version, create or update `origin--rules-source.md`.
@@ -93,3 +96,4 @@ When adding or updating project documentation:
 
 - 2026-05-08: Replaced the copied catalog with an `okawaru-gift` documentation bootstrap, active inventory, future document slots, and maintenance guidance.
 - 2026-05-08: Added `notes--morgue-autofill.md` for parser-based autofill and Crawl `seen_weapon` source notes.
+- 2026-05-08: Added `notes--ui-localization.md` for the compact UI redesign, Korean-first copy, and future i18n boundary.
