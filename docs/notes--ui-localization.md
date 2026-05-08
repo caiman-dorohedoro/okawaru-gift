@@ -17,6 +17,7 @@ Last updated: 2026-05-08
 - Long Blades display names follow the Korean Crawl table where available, such as `롱 소드`, `악마의 검`, and `이중 검`.
 - The `seen_weapon` UI label uses `확인` / `확인한 무기` to avoid implying that a weapon must be picked up and dropped.
 - The weapon-section note explains that only obtainable non-artefact weapons should be checked, and excludes monster-held-only, artefact, temporary, and unobtainable weapons.
+- Initial calculator inputs start as neutral as possible: skill levels are 0, confirmed weapons are unchecked, and target weapons are unselected.
 - Display-only Korean names are mapped in the UI; Crawl weapon names in `src/lib/okawaruGift.ts` remain English because morgue parsing depends on them.
 
 ## Implementation Notes
@@ -36,3 +37,4 @@ Last updated: 2026-05-08
 - 2026-05-08: Kept `morgue` untranslated and aligned available Long Blades names with Korean Crawl terminology.
 - 2026-05-08: Renamed the `seen_weapon` display label to `확인` / `확인한 무기` after checking Crawl source behavior.
 - 2026-05-08: Added a compact weapon-section note for the `확인` rule, including monster-held, shop-item, artefact, temporary, and unobtainable cases.
+- 2026-05-08: Reset default calculator selections so skill, confirmed weapon, and target inputs start empty or zero.

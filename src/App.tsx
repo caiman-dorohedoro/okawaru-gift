@@ -12,7 +12,6 @@ import {
 import {
   calculateGiftOdds,
   defaultSkillLevels,
-  defaultTargetWeaponIds,
   speciesPresets,
   weaponSkills,
   weapons,
@@ -100,21 +99,14 @@ const koreanWeaponNameById: Record<string, string> = {
 };
 
 export default function App() {
-  const [skills, setSkills] = useState(() => ({
-    ...defaultSkillLevels(),
-    long_blades: 14
-  }));
+  const [skills, setSkills] = useState(defaultSkillLevels);
   const [focusSkill, setFocusSkill] = useState<WeaponSkillId>("long_blades");
   const [shieldsSkill, setShieldsSkill] = useState(0);
   const [speciesId, setSpeciesId] = useState<SpeciesPresetId>("human");
   const [customBodySize, setCustomBodySize] = useState<BodySize>("medium");
   const [missingHand, setMissingHand] = useState(false);
-  const [seenWeapons, setSeenWeapons] = useState<Set<string>>(
-    () => new Set(["long_sword"])
-  );
-  const [targetWeaponIds, setTargetWeaponIds] = useState<Set<string>>(
-    () => new Set(defaultTargetWeaponIds)
-  );
+  const [seenWeapons, setSeenWeapons] = useState<Set<string>>(() => new Set());
+  const [targetWeaponIds, setTargetWeaponIds] = useState<Set<string>>(() => new Set());
   const [morgueText, setMorgueText] = useState("");
   const [morgueImportStatus, setMorgueImportStatus] = useState<MorgueImportStatus>({
     kind: "idle",
