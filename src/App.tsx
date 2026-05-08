@@ -64,10 +64,10 @@ const koreanWeaponNameById: Record<string, string> = {
   quick_blade: "퀵 블레이드",
   rapier: "레이피어",
   athame: "아타메",
-  long_sword: "장검",
+  long_sword: "롱 소드",
   scimitar: "시미터",
-  demon_blade: "데몬 블레이드",
-  double_sword: "쌍검",
+  demon_blade: "악마의 검",
+  double_sword: "이중 검",
   great_sword: "대검",
   triple_sword: "삼중검",
   war_axe: "전투 도끼",
@@ -227,14 +227,14 @@ export default function App() {
           <section className="tool-section morgue-import-section">
             <div className="section-title">
               <ClipboardPaste size={18} />
-              <h2>모그</h2>
+              <h2>morgue</h2>
             </div>
             <textarea
               className="morgue-input"
               value={morgueText}
               onChange={(event) => setMorgueText(event.target.value)}
-              placeholder="모그 텍스트"
-              aria-label="모그 텍스트"
+              placeholder="morgue 텍스트"
+              aria-label="morgue 텍스트"
               rows={5}
             />
             <div className="morgue-actions">
@@ -370,9 +370,13 @@ export default function App() {
               <CheckCircle2 size={18} />
               <h2>무기</h2>
               <span className="section-count">
-                본 {seenWeaponCount} · 목표 {targetWeaponCount}
+                확인 {seenWeaponCount} · 목표 {targetWeaponCount}
               </span>
             </div>
+            <p className="confirm-note">
+              * 확인: 획득 가능한 비아티팩트 무기를 바닥에서 봤거나, 줍거나,
+              구매한 경우만 체크하세요. 몬스터 장비, 아티팩트, 획득불가 무기는 제외합니다.
+            </p>
             <div className="weapon-toggle-list">
               {weaponSkills.map((skill) => {
                 const skillWeapons = weapons.filter((weapon) => weapon.skill === skill.id);
@@ -395,7 +399,7 @@ export default function App() {
                               checked={seenWeapons.has(weapon.id)}
                               onChange={() => toggleSeenWeapon(weapon.id)}
                             />
-                            본
+                            확인
                           </label>
                           <label>
                             <input
@@ -437,7 +441,7 @@ export default function App() {
                 </span>
                 <span>
                   <Eye size={15} />
-                  본 무기 {seenWeaponCount}
+                  확인한 무기 {seenWeaponCount}
                 </span>
                 <span>
                   <BarChart3 size={15} />

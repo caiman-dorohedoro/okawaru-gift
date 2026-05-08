@@ -13,7 +13,10 @@ Last updated: 2026-05-08
 
 - The calculator header, controls, status messages, table labels, and browser title use Korean copy.
 - The layout is denser, with shorter headings, tighter spacing, compact skill rows, and collapsible weapon groups.
-- Morgue import warnings are Korean, including the `seen_weapon` limitation message.
+- The `morgue` term stays in English, while surrounding import warnings are Korean.
+- Long Blades display names follow the Korean Crawl table where available, such as `롱 소드`, `악마의 검`, and `이중 검`.
+- The `seen_weapon` UI label uses `확인` / `확인한 무기` to avoid implying that a weapon must be picked up and dropped.
+- The weapon-section note explains that only obtainable non-artefact weapons should be checked, and excludes monster-held-only, artefact, temporary, and unobtainable weapons.
 - Display-only Korean names are mapped in the UI; Crawl weapon names in `src/lib/okawaruGift.ts` remain English because morgue parsing depends on them.
 
 ## Implementation Notes
@@ -30,3 +33,6 @@ Last updated: 2026-05-08
 ## Change Log
 
 - 2026-05-08: Added notes for the compact UI redesign, Korean-first copy, and future i18n boundary.
+- 2026-05-08: Kept `morgue` untranslated and aligned available Long Blades names with Korean Crawl terminology.
+- 2026-05-08: Renamed the `seen_weapon` display label to `확인` / `확인한 무기` after checking Crawl source behavior.
+- 2026-05-08: Added a compact weapon-section note for the `확인` rule, including monster-held, shop-item, artefact, temporary, and unobtainable cases.

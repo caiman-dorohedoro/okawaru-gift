@@ -143,7 +143,7 @@ export function parseMorgueGiftInput(text: string): ParseMorgueGiftInputResult {
   if (!text.trim()) {
     return {
       ok: false,
-      message: "모그 텍스트가 비어 있습니다."
+      message: "morgue 텍스트가 비어 있습니다."
     };
   }
 
@@ -151,7 +151,7 @@ export function parseMorgueGiftInput(text: string): ParseMorgueGiftInputResult {
   if (!result.ok) {
     return {
       ok: false,
-      message: "모그 텍스트를 해석하지 못했습니다.",
+      message: "morgue 텍스트를 해석하지 못했습니다.",
       detail: result.failure.detail ?? result.failure.reason
     };
   }
@@ -191,11 +191,11 @@ export function morgueRecordToGiftInput(
     speciesId === "custom" ? record.species : koreanSpeciesNameById[speciesId];
 
   warnings.push(
-    "모그에는 Crawl의 전체 seen_weapon 목록이 없습니다. 이 텍스트에 나온 무기 이름만 본 무기로 자동 체크했습니다."
+    "morgue에는 Crawl의 전체 seen_weapon 목록이 없습니다. 이 텍스트에 나온 무기 이름만 확인한 무기로 자동 체크했습니다."
   );
 
   if (seenWeaponIds.length === 0) {
-    warnings.push("모그 텍스트에서 지원하는 무기 이름을 찾지 못했습니다.");
+    warnings.push("morgue 텍스트에서 지원하는 무기 이름을 찾지 못했습니다.");
   }
 
   return {

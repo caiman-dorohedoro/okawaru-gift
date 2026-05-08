@@ -81,6 +81,17 @@ button {
   color: #172033;
 }
 
+.confirm-note {
+  margin: -2px 0 10px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  color: #5d6b80;
+  background: #f8fafc;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.45;
+}
+
 .eyebrow {
   margin: 0;
   color: #607088;
