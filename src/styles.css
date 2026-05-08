@@ -20,13 +20,18 @@ body {
 
 button,
 input,
-select {
+select,
+textarea {
   font: inherit;
 }
 
 button,
 a {
   -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  cursor: pointer;
 }
 
 .okawaru-shell {
@@ -163,7 +168,8 @@ h1 {
 }
 
 .field-label input,
-.field-label select {
+.field-label select,
+.field-label textarea {
   width: 100%;
   min-width: 0;
   border: 1px solid rgba(24, 32, 47, 0.16);
@@ -175,9 +181,83 @@ h1 {
 }
 
 .field-label input:focus,
-.field-label select:focus {
+.field-label select:focus,
+.field-label textarea:focus {
   border-color: #0f766e;
   box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+}
+
+.field-label textarea {
+  min-height: 136px;
+  resize: vertical;
+  line-height: 1.4;
+}
+
+.morgue-import-section {
+  display: grid;
+}
+
+.morgue-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.morgue-actions button,
+.file-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  border: 1px solid rgba(24, 32, 47, 0.14);
+  border-radius: 6px;
+  padding: 0 12px;
+  color: #172033;
+  background: #ffffff;
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.morgue-actions button:hover,
+.file-action:hover {
+  border-color: rgba(15, 118, 110, 0.45);
+  background: #f4fbfa;
+}
+
+.file-action {
+  cursor: pointer;
+}
+
+.file-action input {
+  display: none;
+}
+
+.morgue-status {
+  display: grid;
+  gap: 4px;
+  margin-top: 12px;
+  border-radius: 6px;
+  padding: 10px 12px;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.morgue-status p,
+.morgue-status span {
+  margin: 0;
+}
+
+.morgue-status.success {
+  color: #115e59;
+  background: #e8f7f4;
+}
+
+.morgue-status.error {
+  color: #9f1239;
+  background: #fff1f2;
 }
 
 .toggle-line {

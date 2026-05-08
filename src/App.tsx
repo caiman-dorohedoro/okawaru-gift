@@ -1,5 +1,14 @@
 import { useMemo, useState } from "react";
-import { BarChart3, Calculator, CheckCircle2, Eye, Target } from "lucide-react";
+import {
+  BarChart3,
+  Calculator,
+  CheckCircle2,
+  ClipboardPaste,
+  Eye,
+  FileUp,
+  RotateCcw,
+  Target
+} from "lucide-react";
 import {
   calculateGiftOdds,
   defaultSkillLevels,
@@ -12,6 +21,12 @@ import {
   type SpeciesPresetId,
   type WeaponSkillId
 } from "./lib/okawaruGift";
+import { parseMorgueGiftInput } from "./lib/morgueAutoFill";
+
+type MorgueImportStatus =
+  | { kind: "idle"; message: "" }
+  | { kind: "success"; message: string; warnings: string[] }
+  | { kind: "error"; message: string; detail?: string };
 
 export default function App() {
   const [skills, setSkills] = useState(() => ({
@@ -29,6 +44,11 @@ export default function App() {
   const [targetWeaponIds, setTargetWeaponIds] = useState<Set<string>>(
     () => new Set(defaultTargetWeaponIds)
   );
+  const [morgueText, setMorgueText] = useState("");
+  const [morgueImportStatus, setMorgueImportStatus] = useState<MorgueImportStatus>({
+    kind: "idle",
+    message: ""
+  });
 
   const selectedSpecies =
     speciesPresets.find((species) => species.id === speciesId) ?? speciesPresets[0];
@@ -80,6 +100,38 @@ export default function App() {
     setTargetWeaponIds((current) => toggleSetValue(current, id));
   }
 
+  function applyMorgueText(text: string) {
+    const result = parseMorgueGiftInput(text);
+    if (!result.ok) {
+      setMorgueImportStatus({
+        kind: "error",
+        message: result.message,
+        detail: result.detail
+      });
+      return;
+    }
+
+    setSpeciesId(result.input.speciesId);
+    setCustomBodySize(result.input.customBodySize);
+    setSkills(result.input.skills);
+    setShieldsSkill(result.input.shieldsSkill);
+    setFocusSkill(result.input.focusSkill);
+    setMissingHand(result.input.missingHand);
+    setSeenWeapons(new Set(result.input.seenWeaponIds));
+    setMorgueImportStatus({
+      kind: "success",
+      message: `입력 완료: ${result.input.summary}`,
+      warnings: result.input.warnings
+    });
+  }
+
+  async function applyMorgueFile(file: File | undefined) {
+    if (!file) return;
+    const text = await file.text();
+    setMorgueText(text);
+    applyMorgueText(text);
+  }
+
   return (
     <main className="okawaru-shell">
       <header className="okawaru-header">
@@ -102,6 +154,65 @@ export default function App() {
 
       <section className="odds-layout" aria-label="Okawaru weapon gift odds calculator">
         <div className="control-panel">
+          <section className="tool-section morgue-import-section">
+            <div className="section-title">
+              <ClipboardPaste size={18} />
+              <h2>Morgue 자동입력</h2>
+            </div>
+            <label className="field-label">
+              morgue 텍스트
+              <textarea
+                value={morgueText}
+                onChange={(event) => setMorgueText(event.target.value)}
+                placeholder="morgue 파일 텍스트"
+                rows={7}
+              />
+            </label>
+            <div className="morgue-actions">
+              <button type="button" onClick={() => applyMorgueText(morgueText)}>
+                <ClipboardPaste size={16} />
+                적용
+              </button>
+              <label className="file-action">
+                <FileUp size={16} />
+                파일
+                <input
+                  type="file"
+                  accept=".txt,text/plain"
+                  onChange={(event) => {
+                    void applyMorgueFile(event.target.files?.[0]);
+                    event.target.value = "";
+                  }}
+                />
+              </label>
+              <button
+                type="button"
+                onClick={() => {
+                  setMorgueText("");
+                  setMorgueImportStatus({ kind: "idle", message: "" });
+                }}
+              >
+                <RotateCcw size={16} />
+                비우기
+              </button>
+            </div>
+            {morgueImportStatus.kind !== "idle" && (
+              <div
+                className={`morgue-status ${morgueImportStatus.kind}`}
+                aria-live="polite"
+              >
+                <p>{morgueImportStatus.message}</p>
+                {morgueImportStatus.kind === "error" && morgueImportStatus.detail && (
+                  <span>{morgueImportStatus.detail}</span>
+                )}
+                {morgueImportStatus.kind === "success"
+                  && morgueImportStatus.warnings.length > 0 && (
+                    <span>{morgueImportStatus.warnings.join(" ")}</span>
+                  )}
+              </div>
+            )}
+          </section>
+
           <section className="tool-section">
             <div className="section-title">
               <Calculator size={18} />

@@ -11,6 +11,9 @@ importers:
       '@vitejs/plugin-react':
         specifier: ^5.1.1
         version: 5.2.0(vite@7.3.3)
+      dcss-morgue-parser:
+        specifier: ^0.6.10
+        version: 0.6.10
       lucide-react:
         specifier: ^0.562.0
         version: 0.562.0(react@19.2.6)
@@ -518,6 +521,10 @@ packages:
 
   csstype@3.2.3:
     resolution: {integrity: sha512-z1HGKcYy2xA8AGQfwrn0PAy+PB7X/GSj3UVJW9qKyn43xWa+gl5nXmU4qqLMRzWVLFC8KusUX8T/0kCiOYpAIQ==}
+
+  dcss-morgue-parser@0.6.10:
+    resolution: {integrity: sha512-/Iqj5Aa+lDJOb1bKTRp3XEVkgTLirwmEea825owXbH5hXoD7LECHXz56VvZEMTGPFt9X9pVvCCWI6Dcy8U22JQ==}
+    engines: {node: '>=18'}
 
   debug@4.4.3:
     resolution: {integrity: sha512-RGwwWnwQvkVfavKVt22FGLw+xYSdzARwm0ru6DhTVA3umU5hZc28V3kO4stgYryrTlLpuvgI9GiijltAjNbcqA==}
@@ -1175,6 +1182,8 @@ snapshots:
   convert-source-map@2.0.0: {}
 
   csstype@3.2.3: {}
+
+  dcss-morgue-parser@0.6.10: {}
 
   debug@4.4.3:
     dependencies:
