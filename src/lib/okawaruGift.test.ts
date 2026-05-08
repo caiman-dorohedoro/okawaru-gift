@@ -164,6 +164,25 @@ describe("Okawaru weapon gift odds", () => {
     );
   });
 
+  it("does not apply Shields weighting to Coglin one-handed weapons", () => {
+    const odds = calculateSkillWeaponOdds({
+      skill: "long_blades",
+      shieldsSkill: 27,
+      bodySize: "medium",
+      flags: { wieldOffhand: true },
+      seenWeapons: new Set(["long_sword", "scimitar", "demon_blade", "double_sword", "great_sword", "triple_sword"])
+    });
+
+    const byId = Object.fromEntries(
+      odds.weapons.map((weapon) => [weapon.id, weapon])
+    );
+
+    expect(byId.long_sword.adjustedWeight).toBe(10 * 100);
+    expect(byId.double_sword.adjustedWeight).toBe(13 * 100);
+    expect(byId.great_sword.adjustedWeight).toBe(Math.floor(20 * 100 / 10));
+    expect(byId.triple_sword.adjustedWeight).toBe(Math.floor(24 * 100 / 10));
+  });
+
   it("builds a weapon skill graph across the x axis skill range", () => {
     const skills = defaultSkillLevels();
     const graph = calculateGiftOdds({

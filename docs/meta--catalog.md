@@ -43,6 +43,7 @@ Last updated: 2026-05-08
 | --- | --- | --- |
 | `AGENTS.md` | Working instructions and documentation entry point | `/` |
 | `meta--catalog.md` | Canonical document catalog, naming convention, and future documentation slots | `/docs` |
+| `notes--gift-calculation.md` | Okawaru weapon gift probability assumptions, Crawl source references, and known approximations | `/docs` |
 | `notes--morgue-autofill.md` | Morgue parser autofill behavior, implementation notes, and Crawl `seen_weapon` limitation | `/docs` |
 | `notes--ui-localization.md` | Compact calculator UI, Korean-first display copy, and future i18n boundary notes | `/docs` |
 
@@ -55,7 +56,6 @@ These are not active inventory entries yet. Create a file only when the topic ne
 | `README.md` | The repo needs human onboarding outside the source code | Project purpose, install/run/test/build commands, important files, and current rule-source caveats |
 | `llms.txt` | Multiple stable docs exist and an LLM needs a short curated entry point | Ordered links to the highest-signal docs and source contracts |
 | `origin--rules-source.md` | Okawaru gift rules are traced to a DCSS version, source file, wiki note, or manual derivation | Source locations, version/date checked, interpretation notes, and known gaps |
-| `notes--gift-calculation.md` | Probability logic changes or needs explanation beyond tests | Skill weighting, weapon acquire weights, seen/unseen weighting, body-size handling, and species flags |
 | `workflow--qa.md` | Manual or repeated verification becomes more than `npm test` and `npm run build` | Local verification loop, fixture checks, source comparison steps, and release-readiness checklist |
 | `strategy--tests.md` | Test coverage expands beyond focused unit tests | What belongs in unit tests, what needs regression cases, and how to cover future UI/domain changes |
 
@@ -65,17 +65,19 @@ These are not active inventory entries yet. Create a file only when the topic ne
 2. `docs/meta--catalog.md`
 3. `docs/notes--morgue-autofill.md`
 4. `docs/notes--ui-localization.md`
-5. `src/lib/okawaruGift.ts`
-6. `src/lib/okawaruGift.test.ts`
-7. `src/App.tsx`
+5. `docs/notes--gift-calculation.md`
+6. `src/lib/okawaruGift.ts`
+7. `src/lib/okawaruGift.test.ts`
+8. `src/App.tsx`
 
 When future docs are created, place durable domain and workflow docs before source files in this reading order.
 
 ## Status Notes
 
-- No domain, workflow, strategy, or origin docs exist yet.
+- No workflow, strategy, or origin docs exist yet.
 - `docs/notes--morgue-autofill.md` is the current durable reference for parser-based input import and the limits of deriving `Seen` from a morgue.
 - `docs/notes--ui-localization.md` is the current durable reference for the compact UI pass and Korean display copy before i18n exists.
+- `docs/notes--gift-calculation.md` is the current durable reference for probability assumptions and known approximations.
 - Do not list planned files in the canonical inventory until the files actually exist.
 - `src/lib/okawaruGift.test.ts` is the current executable documentation for the gift-calculation contract.
 - If a change depends on an external DCSS source or version, create or update `origin--rules-source.md`.
@@ -97,3 +99,4 @@ When adding or updating project documentation:
 - 2026-05-08: Replaced the copied catalog with an `okawaru-gift` documentation bootstrap, active inventory, future document slots, and maintenance guidance.
 - 2026-05-08: Added `notes--morgue-autofill.md` for parser-based autofill and Crawl `seen_weapon` source notes.
 - 2026-05-08: Added `notes--ui-localization.md` for the compact UI redesign, Korean-first copy, and future i18n boundary.
+- 2026-05-08: Added `notes--gift-calculation.md` for probability assumptions, Crawl source references, and approximation notes.

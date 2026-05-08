@@ -221,8 +221,10 @@ export function calculateSkillWeaponOdds({
       }
 
       let adjustedWeight = baseAcquireWeight * 100;
-      if (flags.wieldOffhand && isTwoHanded) {
-        adjustedWeight = Math.floor(adjustedWeight / 10);
+      if (flags.wieldOffhand) {
+        if (isTwoHanded) {
+          adjustedWeight = Math.floor(adjustedWeight / 10);
+        }
       } else if (isTwoHanded) {
         adjustedWeight = Math.floor(adjustedWeight * (54 - roundedShields) / 54);
       } else {
