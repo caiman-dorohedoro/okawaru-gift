@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { BarChart3, Calculator, CheckCircle2 } from "lucide-react";
+import { BarChart3, Calculator, CheckCircle2, Eye, Target } from "lucide-react";
 import {
   calculateGiftOdds,
   defaultSkillLevels,
@@ -59,6 +59,11 @@ export default function App() {
     .filter((weapon) => targetWeaponIds.has(weapon.id))
     .map((weapon) => weapon.name)
     .join(", ");
+  const seenWeaponCount = seenWeapons.size;
+  const targetWeaponCount = targetWeaponIds.size;
+  const currentFocusLevel = skills[focusSkill];
+  const speciesSummary =
+    speciesId === "custom" ? `Custom / ${customBodySize}` : selectedSpecies.name;
 
   function updateSkill(skill: WeaponSkillId, value: number) {
     setSkills((current) => ({
@@ -78,9 +83,20 @@ export default function App() {
   return (
     <main className="okawaru-shell">
       <header className="okawaru-header">
-        <div>
+        <div className="header-copy">
           <p className="eyebrow">Dungeon Crawl Stone Soup</p>
-          <h1>Okawaru Receive Weapon Odds</h1>
+          <h1>Okawaru Weapon Gift Odds</h1>
+          <p className="header-description">
+            입력값을 바꾸면 목표 무기가 선물 후보에 뜰 확률을 바로 다시 계산합니다.
+          </p>
+        </div>
+        <div className="header-stats" aria-label="현재 입력 요약">
+          <span>
+            종족 <strong>{speciesSummary}</strong>
+          </span>
+          <span>
+            x축 <strong>{focusSkillName} {currentFocusLevel}</strong>
+          </span>
         </div>
       </header>
 
@@ -174,13 +190,16 @@ export default function App() {
               <h2>본 무기와 목표</h2>
             </div>
             <div className="weapon-toggle-list">
-              {weaponSkills.map((skill) => (
-                <div key={skill.id} className="weapon-toggle-group">
-                  <h3>{skill.name}</h3>
-                  <div className="weapon-toggle-grid">
-                    {weapons
-                      .filter((weapon) => weapon.skill === skill.id)
-                      .map((weapon) => (
+              {weaponSkills.map((skill) => {
+                const skillWeapons = weapons.filter((weapon) => weapon.skill === skill.id);
+                return (
+                  <div key={skill.id} className="weapon-toggle-group">
+                    <div className="weapon-group-title">
+                      <h3>{skill.name}</h3>
+                      <span>{skillWeapons.length} weapons</span>
+                    </div>
+                    <div className="weapon-toggle-grid">
+                      {skillWeapons.map((weapon) => (
                         <div key={weapon.id} className="weapon-toggle-row">
                           <span>{weapon.name}</span>
                           <label>
@@ -201,23 +220,43 @@ export default function App() {
                           </label>
                         </div>
                       ))}
+                    </div>
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </section>
         </div>
 
         <div className="results-panel">
           <section className="summary-band">
-            <div>
+            <div className="summary-primary">
               <p className="eyebrow">4개 선택지 중 목표 등장</p>
               <strong>{formatPercent(odds.targetAtLeastOneProbability)}</strong>
               <span>후보 1개 기준 {formatPercent(odds.targetOneGiftProbability)}</span>
             </div>
-            <div>
-              <p className="eyebrow">목표 무기</p>
-              <span className="target-list">{targetNames || "선택 없음"}</span>
+            <div className="summary-details">
+              <div className="target-summary">
+                <Target size={18} />
+                <div>
+                  <p className="eyebrow">목표 무기</p>
+                  <span className="target-list">{targetNames || "선택 없음"}</span>
+                </div>
+              </div>
+              <div className="summary-metrics" aria-label="선택 개수 요약">
+                <span>
+                  <Target size={15} />
+                  목표 {targetWeaponCount}
+                </span>
+                <span>
+                  <Eye size={15} />
+                  본 무기 {seenWeaponCount}
+                </span>
+                <span>
+                  <BarChart3 size={15} />
+                  {focusSkillName} {currentFocusLevel}
+                </span>
+              </div>
             </div>
           </section>
 
